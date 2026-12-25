@@ -118,7 +118,7 @@ The following environment variables can be set (defaults are provided in `config
 - `MYSQL_PASSWORD` - MySQL password (default: todoapp)
 - `MYSQL_DATABASE` - MySQL database name (default: todoapp)
 - `FLASK_ENV` - Flask environment (default: development)
-- `SECRET_KEY` - Flask secret key (default: dev-secret-key)
+- `SECRET_KEY` - Flask secret key (default: dev-secret-key-change-in-production)
 
 You can create a `.env` file in the project root to override these values.
 
