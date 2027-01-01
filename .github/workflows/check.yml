@@ -1,0 +1,22 @@
+# Installs the pinned requirements, compiles every module and imports the app. It needs no database.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: [.github/workflows/check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m venv .venv
+      - run: .venv/bin/pip install -r requirements.txt
+      - run: .venv/bin/python -m compileall -q app.py config.py models.py
+      - run: .venv/bin/python -c 'import app; print(app.app.url_map)'
